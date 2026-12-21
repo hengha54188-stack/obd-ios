@@ -22,7 +22,8 @@ final class ViewController: UIViewController, WKScriptMessageHandler,
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .black
+        view.backgroundColor = UIColor(red: 0.024, green: 0.043, blue: 0.071, alpha: 1)
+        overrideUserInterfaceStyle = .dark
         let cfg = WKWebViewConfiguration()
         let bridge = """
         window.Android = {
@@ -40,9 +41,18 @@ final class ViewController: UIViewController, WKScriptMessageHandler,
             WKUserScript(source: bridge, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         cfg.userContentController.add(self, name: "obd")
         web = WKWebView(frame: view.bounds, configuration: cfg)
-        web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        web.translatesAutoresizingMaskIntoConstraints = false
+        web.isOpaque = false
+        web.backgroundColor = .clear
+        web.scrollView.backgroundColor = .clear
         web.scrollView.contentInsetAdjustmentBehavior = .never
         view.addSubview(web)
+        NSLayoutConstraint.activate([
+            web.topAnchor.constraint(equalTo: view.topAnchor),
+            web.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            web.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            web.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+        ])
         if let url = Bundle.main.url(forResource: "index", withExtension: "html") {
             web.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
         }
