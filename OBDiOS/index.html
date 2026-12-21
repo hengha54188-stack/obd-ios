@@ -2343,7 +2343,7 @@ var PIDS=[
  {pid:0x63,name:"发动机参考扭矩",unit:"Nm",bytes:2,range:"—",dec:u16,fmt:0}
 ];
 var PID_MAP={};PIDS.forEach(function(d){PID_MAP[d.pid]=d;});
-var DEFAULT_LIVE_PIDS=[0x0c,0x0d,0x05,0x11,0x04,0x0f,0x42,0x0b,0x10,0x06,0x07,0x14,0x2f,0x33,0x5c,0x0e];
+var DEFAULT_LIVE_PIDS=[0x0c,0x0d,0x05,0x11,0x04,0x0f,0x42,0x0b,0x10,0x06,0x07,0x14,0x15,0x23,0x2f,0x33,0x5c,0x0e];
 DEFAULT_LIVE_PIDS.forEach(function(p){S.selected[p]=true;});
 function pidHex(p){return p.toString(16).toUpperCase().padStart(2,"0");}
 function parsePid(raw,def,mode){
@@ -2804,6 +2804,7 @@ body='<div class="row"><button id="liveBtn" data-act="toggle-live" class="'+(S.l
 '<span class="dim narrow" style="align-self:center">'+(S.liveOn?"● 读取中":"○ 已暂停")+'</span></div>'+
 '<p class="dim">行车时不要盯着手机看。红色表示超出常用参考范围。'+(S.supported.length?("车辆支持 "+S.supported.length+" 个数据项，划线为不支持。"):"连接后自动识别车辆支持的数据项。")+'</p>'+
 '<div id="liveGauges"></div><div id="liveChart"></div><div id="liveGrid"></div>'+
+'<section class="card"><h3 style="margin-top:0">联网AI分析</h3><p class="dim">先开始数据流跑几秒，再点分析。数据发自家代理由免费模型解读，没网自动用本地规则。</p><button class="primary big" data-act="ai-analyze">AI分析当前数据流</button><div id="aiBox" style="margin-top:12px;white-space:pre-wrap"></div></section>'+
 '<section class="card"><h3 style="margin-top:0">选择数据项（已选 '+sel.length+' / '+PIDS.length+'）</h3><div class="pick">'+
 PIDS.map(function(d){
 var unsup=S.supported.length&&S.supported.indexOf(d.pid)<0;
@@ -3938,6 +3939,20 @@ document.addEventListener("click",function(ev){
       S.liveOn=!S.liveOn;render();
       if(S.liveOn)liveLoop();
       break;
+    case "ai-analyze":{
+      var lv=S.liveValues||{};
+      var d={rpm:lv[0x0c],coolantC:lv[0x05],stft:lv[0x06],ltft:lv[0x07],o2FrontV:lv[0x14],o2RearV:lv[0x15],
+        voltageV:(lv[0x42]!=null?lv[0x42]:(elm.info?elm.info.voltage:null)),
+        fuelRailKpa:(lv[0x23]!=null?lv[0x23]:lv[0x59]),
+        dtcs:(S.codes?S.codes.current:null)};
+      Object.keys(d).forEach(function(k){if(d[k]==null)delete d[k];});
+      var box=$("aiBox");
+      if(d.rpm==null&&d.coolantC==null){if(box)box.textContent="还没有数据流：先连接车辆、开始实时数据流跑几秒，再点AI分析。";break;}
+      if(box)box.textContent="AI分析中…";
+      OBDAI.analyze(d,"https://obd-ai.hengha54188.workers.dev/").then(function(r){
+        if(box)box.textContent="【"+r.source+"·"+r.level+"】\n"+r.text;
+      });
+      break;}
     case "toggle-pid":{
       var pid=Number(attr("pid"));
       S.selected[pid]=!S.selected[pid];
@@ -4279,6 +4294,65 @@ $("clearOk").addEventListener("click",function(){
 });
 render();
 addLog("sys","工具就绪。真实诊断：插好适配器、打开点火，点「连接蓝牙 OBD」。");
+
+
+/* OBD联网AI模块 v1 2026-12-21 */
+// OBD 联网AI分析模块 v1（2026-12-21）
+// 设计原则：Key 永不进手机端。手机只把数据流发给自家代理（Cloudflare Worker），
+// 代理在服务端持 Key 调免费模型。没网/代理没部署时，本地规则先出结论，不白屏。
+(function (global) {
+  'use strict';
+
+  // 本地规则分析：阈值按通用汽油机怠速热车经验值，只作提示不作维修定论
+  function localAnalyze(d) {
+    var findings = [], level = '正常';
+    function bump(l) { if (l === '注意') level = level === '正常' ? '注意' : level; if (l === '异常') level = '异常'; }
+    if (d.rpm != null && d.coolantC != null)
+      findings.push('转速' + d.rpm + 'rpm、水温' + d.coolantC + '℃' + (d.coolantC >= 80 ? '，热车怠速正常' : '，尚未热车，数据仅供参考'));
+    if (d.stft != null && d.ltft != null) {
+      var total = d.stft + d.ltft;
+      var msg = '燃油修正合计' + (total >= 0 ? '+' : '') + total.toFixed(1) + '%（短期' + d.stft + '%、长期' + d.ltft + '%）';
+      if (Math.abs(total) >= 25) { findings.push(msg + '，已达报故障区间，优先查进气漏气/燃油压力/喷油嘴'); bump('异常'); }
+      else if (total >= 10) { findings.push(msg + '，略偏稀，电脑在多喷油补偿；可能进气小漏气、燃油压力略低或海拔影响'); bump('注意'); }
+      else if (total <= -10) { findings.push(msg + '，略偏浓；可能喷油嘴滴漏、碳罐电磁阀或空气流量计偏差'); bump('注意'); }
+      else findings.push(msg + '，在正常范围');
+    }
+    if (d.o2FrontV != null)
+      findings.push('前氧传感器' + d.o2FrontV + 'V' + (d.o2FrontV >= 0.1 && d.o2FrontV <= 0.9 ? '，跳变范围正常' : '，超出常规跳变范围'));
+    if (d.o2RearV != null) {
+      if (d.o2RearV < 0.2) { findings.push('后氧传感器' + d.o2RearV + 'V偏低，三元催化效率可能下降，没报码先观察'); bump('注意'); }
+      else findings.push('后氧传感器' + d.o2RearV + 'V正常');
+    }
+    if (d.voltageV != null) {
+      if (d.voltageV < 13.5) { findings.push('电压' + d.voltageV + 'V偏低，查发电机/电瓶'); bump('注意'); }
+      else findings.push('电压' + d.voltageV + 'V正常');
+    }
+    if (d.fuelRailKpa != null) findings.push('燃油轨压' + d.fuelRailKpa + 'kPa' + (d.fuelRailKpa > 3000 ? '正常（直喷）' : '，偏低需核查'));
+    if (d.dtcs && d.dtcs.length) { findings.push('故障码：' + d.dtcs.join('、')); bump('异常'); }
+    else if (d.dtcs) findings.push('无故障码');
+    return { level: level, findings: findings };
+  }
+
+  function buildPrompt(d, local) {
+    return '你是汽车维修技师。以下是2017款标致4008GT怠速热车OBD数据流，请用大白话给出：1)整体结论 2)异常项原因排序 3)下一步检查顺序 4)能不能继续开。不要编造没有的数据，拿不准就说需实测。\n数据：' +
+      JSON.stringify(d) + '\n本地规则初判（' + local.level + '）：' + local.findings.join('；');
+  }
+
+  // 联网AI：endpoint 是自家代理地址（如 https://obd-ai.xxx.workers.dev/analyze），
+  // 手机端不带任何模型Key。失败自动回退本地结论。
+  function analyze(d, endpoint) {
+    var local = localAnalyze(d);
+    if (!endpoint) return Promise.resolve({ source: '本地规则', level: local.level, text: local.findings.join('\n') });
+    return fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: buildPrompt(d, local) }) })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { return { source: '联网AI', level: local.level, text: j.text, local: local.findings }; })
+      .catch(function (e) { return { source: '本地规则（联网失败：' + e.message + '）', level: local.level, text: local.findings.join('\n') }; });
+  }
+
+  global.OBDAI = { localAnalyze: localAnalyze, buildPrompt: buildPrompt, analyze: analyze };
+  if (typeof module !== 'undefined') module.exports = global.OBDAI;
+})(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
 </body>
