@@ -10,7 +10,7 @@
 :root{--bg:#060b12;--surface:#0e1824;--surface2:#132233;--text:#eef6fc;--dim:#93a9bd;--border:#20374d;--accent:#18b7e6;--on-accent:#03222e;--amber:#ffb020;--red:#ff4d4f;--green:#22c98d;--purple:#a78bfa;--teal:#2dd4bf;--pink:#fda4af;--grad:linear-gradient(135deg,#0ea5e9,#22d3ee 55%,#2dd4bf)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;height:100%}
-body{margin:0;min-height:100dvh;color:var(--text);font-family:-apple-system,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(120% 60% at 50% -10%,#123a57 0%,#0a1a2a 42%,var(--bg) 78%);background-attachment:fixed}
+body{margin:0;min-height:100dvh;font-size:15.5px;line-height:1.55;color:var(--text);font-family:-apple-system,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(120% 60% at 50% -10%,#123a57 0%,#0a1a2a 42%,var(--bg) 78%);background-attachment:fixed}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--border);background:linear-gradient(180deg,#16283c,#101e2e);border-radius:12px;padding:10px 14px;font-weight:600;min-height:44px;transition:transform .08s,border-color .15s}
 button:active{transform:scale(.98)}
@@ -19,7 +19,7 @@ button.primary{background:var(--grad);border-color:transparent;color:#032635;box
 button.green{background:var(--grad);border-color:transparent;color:#032635;box-shadow:0 6px 20px rgba(14,165,233,.35)}
 button.danger{background:rgba(255,77,79,.08);border-color:var(--red);color:var(--red)}
 button.ghost{background:var(--surface)}
-button.big{width:100%;min-height:54px;font-size:16px;border-radius:14px;letter-spacing:.02em}
+button.big{width:100%;min-height:56px;font-size:17px;border-radius:14px;letter-spacing:.02em}
 input[type=text],input[type=search],input[type=number],input[type=date],select,textarea{width:100%;background:#0b1622;border:1px solid var(--border);border-radius:12px;padding:11px 12px;min-height:44px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(24,183,230,.18)}
 input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}
@@ -28,7 +28,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(6,11,18,.82);backdro
 .top-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:11px;padding:10px 16px}
 .back{width:38px;height:38px;min-height:38px;padding:0;display:flex;align-items:center;justify-content:center;font-size:18px}
 .logo{width:40px;height:40px;border-radius:11px;background:var(--grad);color:#032635;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;letter-spacing:.03em;box-shadow:0 4px 14px rgba(14,165,233,.4)}
-.top h1{font-size:16px;margin:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1{font-size:17px;margin:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top p{margin:1px 0 0;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .badge{margin-left:auto;flex:none;font-size:11px;font-weight:700;border:1px solid rgba(255,176,32,.6);color:var(--amber);background:rgba(255,176,32,.1);border-radius:99px;padding:4px 9px}
 .badge.on{border-color:rgba(34,201,141,.6);color:var(--green);background:rgba(34,201,141,.1)}
@@ -36,9 +36,9 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(6,11,18,.82);backdro
 main{max-width:880px;margin:0 auto;padding:14px 14px calc(104px + env(safe-area-inset-bottom,0px))}
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(9,17,27,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid rgba(32,55,77,.8);padding-bottom:env(safe-area-inset-bottom,0px)}
 .bottom-in{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-.bottom button{border:0;background:transparent;border-radius:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--dim);padding:7px 2px 5px;box-shadow:none}
+.bottom button{border:0;background:transparent;border-radius:0;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:var(--dim);padding:7px 2px 5px;box-shadow:none}
 .bottom button.active{color:var(--accent);font-weight:800}
-.bottom .ic{display:flex;line-height:1}.bottom .ic svg{width:23px;height:23px}
+.bottom .ic{display:flex;line-height:1}.bottom .ic svg{width:25px;height:25px}
 .card{background:linear-gradient(180deg,rgba(22,40,60,.92),rgba(13,24,38,.96));border:1px solid var(--border);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 10px 28px rgba(0,0,0,.28)}
 .card.flush{padding:0;overflow:hidden}
 h2.sec{font-size:15px;margin:20px 2px 10px;letter-spacing:.02em}h3{font-size:15px;margin:14px 0 8px}
@@ -55,9 +55,9 @@ h2.sec{font-size:15px;margin:20px 2px 10px;letter-spacing:.02em}h3{font-size:15p
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
 @media(min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:linear-gradient(180deg,rgba(22,40,60,.9),rgba(13,24,38,.95));border:1px solid var(--border);border-radius:16px;padding:13px;text-align:left;min-height:106px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
-.tile .tic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center}
-.tile .tic svg{width:22px;height:22px}
-.tile b{font-size:13.5px;line-height:1.3}.tile span{font-size:11px;color:var(--dim);line-height:1.35}
+.tile .tic{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.tile .tic svg{width:25px;height:25px}
+.tile b{font-size:14.5px;line-height:1.3}.tile span{font-size:11px;color:var(--dim);line-height:1.35}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .chip{border-radius:99px;padding:7px 13px;min-height:38px;font-size:13px;background:var(--surface);color:var(--dim)}
 .chip.active{border-color:var(--accent);color:var(--accent);background:rgba(24,183,230,.13)}
@@ -119,7 +119,7 @@ ul.plain{margin:6px 0;padding-left:20px;line-height:1.8;font-size:14px}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 85% 0%,rgba(34,211,238,.28),transparent 60%);pointer-events:none}
 .hero>*{position:relative}
 .hero-top{display:flex;justify-content:space-between;align-items:center}
-.hero-car{font-size:21px;font-weight:900;letter-spacing:.01em;margin-top:10px}
+.hero-car{font-size:23px;font-weight:900;letter-spacing:.01em;margin-top:10px}
 .hero-sub{color:#a9c2d6;font-size:13px;line-height:1.6;margin:5px 0 0}
 .dials{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
 .dial{background:rgba(4,14,24,.55);border:1px solid rgba(56,110,150,.55);border-radius:16px;padding:10px 4px 8px;text-align:center}
@@ -128,6 +128,13 @@ ul.plain{margin:6px 0;padding-left:20px;line-height:1.8;font-size:14px}
 .dial span{font-size:11px;color:#8fb0c9}
 .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-top:1px solid rgba(56,110,150,.5);margin-top:14px;padding-top:11px}
 .hero-stats b{font-size:15px}.hero-stats span{display:block;font-size:11px;color:#8fb0c9;margin-top:2px}
+
+.stagebox{display:none;margin-top:12px;border:1px solid rgba(24,183,230,.55);background:rgba(24,183,230,.1);color:#cdeffb;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.65}
+.stagebox.show{display:block}
+.stagebox.err{border-color:rgba(255,77,79,.65);background:rgba(255,77,79,.12);color:#ffd7d7}
+.toast.err{border-color:rgba(255,77,79,.7);background:#2a1218;color:#ffe1e1}
+.btn-ic{display:inline-flex;vertical-align:-5px;margin-right:8px}.btn-ic svg{width:22px;height:22px}
+.connect-hero{width:100%;min-height:64px;font-size:18px;border-radius:16px}
 </style>
 </head>
 <body>
@@ -220,31 +227,56 @@ ul.plain{margin:6px 0;padding-left:20px;line-height:1.8;font-size:14px}
      if(opts&&opts.filters)opts.filters.forEach(function(f){if(f.namePrefix)prefixes.push(f.namePrefix.toLowerCase());});
      var acceptAll=!!(opts&&opts.acceptAllDevices);
      var ov=document.createElement("div");
-     ov.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:flex;align-items:flex-end;justify-content:center";
-     ov.innerHTML='<div style="background:#fff;color:#111;width:100%;max-width:560px;max-height:80vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px;font-family:sans-serif">'
-       +'<div style="font-size:17px;font-weight:700">选择 OBD 适配器</div>'
-       +'<div style="color:#666;font-size:13px;margin:6px 0 10px">正在扫描…选 iCar Pro 2S（先关掉 Car Scanner）</div>'
+     ov.style.cssText="position:fixed;inset:0;background:rgba(2,8,15,.72);z-index:9999;display:flex;align-items:flex-end;justify-content:center";
+     ov.innerHTML='<div style="background:linear-gradient(180deg,#12263c,#0a1828);color:#eef6fc;width:100%;max-width:560px;max-height:86dvh;overflow:auto;border:1px solid #24506f;border-bottom:0;border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));font-family:-apple-system,sans-serif">'
+       +'<div style="font-size:19px;font-weight:800">选择 OBD 适配器</div>'
+       +'<div id="__btHint" style="color:#93a9bd;font-size:13.5px;line-height:1.6;margin:6px 0 12px">正在扫描…选 iCar Pro 2S（先彻底关掉 Car Scanner）</div>'
        +'<div id="__btList"></div>'
-       +'<button id="__btCancel" style="width:100%;padding:12px;margin-top:10px;border:0;border-radius:10px;background:#eee;font-size:15px">取消</button></div>';
+       +'<div id="__btEmpty" style="display:none;color:#ffd7d7;background:rgba(255,77,79,.12);border:1px solid rgba(255,77,79,.55);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65;margin:8px 0">没扫到适配器：确认插紧、点火 ON、手机蓝牙开、Car Scanner 已从后台划掉，再点重新扫描。</div>'
+       +'<div style="display:flex;gap:10px;margin-top:12px">'
+       +'<button id="__btRescan" style="flex:1;padding:13px;border:1px solid #24506f;border-radius:13px;background:#132a42;color:#eef6fc;font-size:15px;font-weight:700">重新扫描</button>'
+       +'<button id="__btCancel" style="flex:1;padding:13px;border:0;border-radius:13px;background:#1c2f45;color:#c7dcee;font-size:15px">取消</button></div></div>';
      document.body.appendChild(ov);
-     var list=ov.querySelector("#__btList"), shown={};
-     function close(){try{window.Android.stopScanJs();}catch(e){}ov.remove();}
+     var list=ov.querySelector("#__btList"),hint=ov.querySelector("#__btHint"),empty=ov.querySelector("#__btEmpty");
+     var shown={},all=[],closed=false,scanTimer=null;
+     function close(){closed=true;clearTimeout(scanTimer);try{window.Android.stopScanJs();}catch(e){}ov.remove();}
      ov.querySelector("#__btCancel").onclick=function(){close();reject(new Error("已取消选择设备"));};
-     function add(d){
-       if(shown[d.address])return;
+     function likely(nm){return /icar|vgate|obd|elm|vlink|viecar|konnwei/.test(nm);}
+     function bars(rssi){var n=rssi==null?2:rssi>-60?4:rssi>-75?3:rssi>-88?2:1;var h="";for(var i=1;i<=4;i++)h+='<span style="display:inline-block;width:4px;margin-right:2px;border-radius:2px;height:'+(5+i*3)+'px;background:'+(i<=n?"#22d3ee":"#2a435c")+'"></span>';return '<span style="display:inline-flex;align-items:flex-end">'+h+'</span>';}
+     function add(d,force){
+       if(closed||shown[d.address])return;
        var nm=(d.name||"").toLowerCase();
-       if(!acceptAll&&prefixes.length&&!prefixes.some(function(p){return nm.indexOf(p)===0;}))return;
-       if(!acceptAll&&!d.name)return;
-       shown[d.address]=1;
+       if(!force&&!acceptAll&&prefixes.length&&!prefixes.some(function(p){return nm.indexOf(p)===0;}))return;
+       if(!force&&!acceptAll&&!d.name)return;
+       shown[d.address]=1;empty.style.display="none";
+       var hot=likely(nm);
        var b=document.createElement("button");
-       b.style.cssText="width:100%;text-align:left;padding:13px;margin:5px 0;border:1px solid #ddd;border-radius:10px;background:#fff;font-size:15px";
-       b.textContent=(d.name||"未知设备")+"  ·  "+d.address+(d.rssi?"  ·  "+d.rssi+"dBm":"");
+       b.style.cssText="width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px;margin:7px 0;border:1px solid "+(hot?"#18b7e6":"#24506f")+";border-radius:15px;background:"+(hot?"rgba(24,183,230,.14)":"#0e1f33")+";color:#eef6fc;font-size:16px";
+       b.innerHTML='<span style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(d.name||"未知设备")+(hot?' <span style="color:#22d3ee;font-size:12px">疑似 OBD</span>':"")+'</b>'
+         +'<span style="display:block;color:#93a9bd;font-size:12px;margin-top:3px">'+(d.rssi!=null?d.rssi+" dBm · ":"")+'点按连接</span></span>'+bars(d.rssi);
        b.onclick=function(){close();resolve(makeDevice(d));};
-       list.appendChild(b);
+       if(hot&&list.firstChild)list.insertBefore(b,list.firstChild);else list.appendChild(b);
      }
-     Object.keys(devices).forEach(function(k){add(devices[k]);});
-     on("device",add);
-     try{window.Android.scan();}catch(e){close();reject(e);}
+     function startScan(){
+       shown={};all=[];list.innerHTML="";empty.style.display="none";
+       hint.textContent="正在扫描…选 iCar Pro 2S（先彻底关掉 Car Scanner）";
+       Object.keys(devices).forEach(function(k){all.push(devices[k]);add(devices[k]);});
+       try{window.Android.scan();}catch(e){close();reject(e);return;}
+       clearTimeout(scanTimer);
+       scanTimer=setTimeout(function(){
+         if(closed)return;
+         if(!Object.keys(shown).length&&all.length){hint.textContent="没扫到名字像 OBD 的，先把扫到的都列出来，选 iCar Pro 2S：";all.forEach(function(d){add(d,true);});}
+         if(!Object.keys(shown).length){hint.textContent="扫描结束";empty.style.display="block";}
+         else hint.textContent="选 iCar Pro 2S 点按连接；没有就点重新扫描";
+       },9500);
+     }
+     ov.querySelector("#__btRescan").onclick=startScan;
+     on("device",function(d){if(closed)return;all.push(d);add(d);});
+     on("scanDone",function(){if(closed)return;
+       if(!Object.keys(shown).length&&all.length){hint.textContent="没扫到名字像 OBD 的，先把扫到的都列出来，选 iCar Pro 2S：";all.forEach(function(d){add(d,true);});}
+       if(!Object.keys(shown).length){hint.textContent="扫描结束";empty.style.display="block";}
+     });
+     startScan();
    });
  }
  try{Object.defineProperty(navigator,"bluetooth",{value:{
@@ -1933,7 +1965,7 @@ function clearViewTimers(){viewTimers.forEach(function(t){clearTimeout(t);clearI
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 var toastTimer=null;
-function toast(msg){var t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.style.display="none";},3600);}
+function toast(msg,isErr){var t=$("toast");t.textContent=msg;t.className="toast"+(isErr?" err":"");t.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.style.display="none";},isErr?6000:3600);}
 function downloadFile(name,text,type){
   var a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain;charset=utf-8"}));
@@ -1997,7 +2029,7 @@ function withTimeout(p,ms,label){
   })]);
 }
 function setStage(text,isErr){
-  var el=$("stageText");if(el)el.textContent=text||"";
+  var el=$("stageText");if(el){el.textContent=text||"";el.className="stagebox"+(text?" show":"")+(isErr?" err":"");}
   if(text)addLog(isErr?"err":"sys",text);
 }
 function onNotify(ev){
@@ -2230,7 +2262,7 @@ function connect(mode){
     if(/cancel|no device|notfound|user/i.test(msg)||(e&&e.name==="NotFoundError")){
       msg="没选到适配器。先彻底关掉 Car Scanner（从后台划掉）、插紧适配器、打开点火；列表里没有 iCar 就点「找不到？显示全部设备」。";
     }
-    toast(msg);setStage(msg,true);
+    toast(msg,true);setStage(msg,true);
   });
 }
 function cancelConnect(){
@@ -2724,7 +2756,7 @@ return '<section class="hero">'+
 '<div class="dial">'+dialSvg(volt!=null?volt/16:0,"#22c98d")+'<b>'+(volt!=null?volt.toFixed(1):"--")+'</b><span>电压 V</span></div>'+
 '</div>'+
 '<div style="display:grid;gap:10px;margin-top:14px">'+
-'<button class="primary big" data-act="go" data-view="real">'+(on?"进入真实诊断":"连接蓝牙 OBD · 真实读码")+'</button>'+
+ '<button class="primary big" data-act="go" data-view="real"><span class="btn-ic">'+iconSvg("real")+'</span>'+(on?"进入真实诊断":"连接蓝牙 OBD · 真实读码")+'</button>'+
 '<button class="big" data-act="go" data-view="diagnose" style="min-height:50px;font-size:15px;background:rgba(6,18,30,.55)">'+(S.vehicle?("模拟诊断 "+esc(S.vehicle.brand)+" "+esc(S.vehicle.model)):"模拟智能诊断（选车型演示）")+'</button></div>'+
 '<div class="hero-stats">'+
 [["故障码库",DTCS.length+" 个"],["覆盖品牌",BRANDS.length+" 个"],["特殊功能",SPECIAL_FNS.length+" 项"]].map(function(x){
@@ -2785,19 +2817,19 @@ var body="";
 if(S.realTab==="connect"){
 body=(!navigator.bluetooth?
 '<div class="note"><div><b>当前浏览器不支持网页蓝牙</b><br>iPhone 的 Safari 不允许网页调用蓝牙。请安装 <strong>Bluefy</strong> 浏览器，用 Bluefy 打开本工具（或下载单文件版在 Bluefy 打开），再点下方连接按钮，允许蓝牙权限后选择 <strong>iCar Pro 2S</strong>。<br>安卓手机或电脑请用 Chrome / Edge 打开。其它功能（故障码库、模拟诊断）不受影响。</div></div>':"")+
-'<section class="card"><h2 style="margin-top:0;font-size:16px">连接步骤（标致 4008GT）</h2><ol class="steps">'+
+ '<section class="card">'+ '<button class="primary connect-hero '+(on||busy?"hidden":"")+'" id="connectBtn" data-act="connect"><span class="btn-ic">'+iconSvg("real")+'</span>连接蓝牙 OBD</button>'+ '<div class="stagebox" id="stageText" aria-live="polite"></div>'+ '<h2 style="margin:16px 0 6px;font-size:16px">连接步骤（标致 4008GT）</h2><ol class="steps">'+
 '<li>车辆熄火，把 iCar Pro 2S 插到方向盘下方 OBD 接口，插紧（适配器指示灯亮）。</li>'+
 '<li>打开点火到 ON 挡（仪表灯全亮）或直接启动发动机；读数据流建议启动。</li>'+
 '<li><b>彻底关掉 Car Scanner 等 OBD App（从后台划掉）</b>——适配器只能连一个 App，它占着网页就连不上。Car Scanner 能连，说明适配器是好的。</li>'+
 '<li>手机蓝牙保持开启，<b>不要</b>在系统蓝牙设置里配对适配器。点下方「连接蓝牙 OBD」，在弹窗里选 iCar Pro 2S（名称可能显示为 iCar Pro / Vgate / IOS-Vlink）；弹窗里没有就点「找不到？显示全部设备」。</li>'+
 '<li>连接后自动初始化并读取故障码；行车时不要操作手机。</li></ol>'+
-'<button class="primary big '+(on||busy?"hidden":"")+'" id="connectBtn" data-act="connect">连接蓝牙 OBD</button>'+
+
 '<div class="row" style="margin-top:10px">'+
 '<button id="connectAllBtn" data-act="connect-all" class="'+(on||busy?"hidden":"")+'">找不到？显示全部设备</button>'+
 '<button id="cancelBtn" data-act="cancel-connect" class="'+(busy?"":"hidden")+'">取消连接</button>'+
 '<button id="reconnectBtn" data-act="reconnect" class="'+(on||busy||!elm.device?"hidden":"")+'">重新连接上次的适配器</button>'+
 '<button id="downloadBtn" data-act="download-single">下载单文件版</button></div>'+
-'<p class="dim" id="stageText" aria-live="polite"></p>'+
+
 '<p class="dim" id="btHint">'+(navigator.bluetooth?"本 App 支持蓝牙，可直接连接。连接前先关掉 Car Scanner 等 OBD App。":"当前浏览器不支持网页蓝牙：iPhone 请下载单文件版后用 Bluefy 打开。")+'</p>'+
 (on?'<div class="grid2" style="margin-top:6px">'+
 '<button class="primary" id="scanBtn" data-act="scan-all">一键检测（故障码+车辆信息）</button>'+
@@ -2814,12 +2846,12 @@ body=(!navigator.bluetooth?
 ["支持数据项",S.supported.length?S.supported.length+" 个 PID":"尚未识别"]
 ].map(function(kv){return '<div class="kv"><span class="k">'+kv[0]+'</span><span class="v mono">'+esc(kv[1])+'</span></div>';}).join("")+'</section>':"")+
 '<section class="card"><h2 style="margin-top:0;font-size:16px">连不上？逐项排查</h2><ul class="plain">'+
-'<li><b>Car Scanner 能连、网页连不上：先彻底关掉 Car Scanner（从后台划掉）</b>，它占着适配器时网页连不上；关掉后回 Bluefy 重新点连接。</li>'+
-'<li>弹窗里找不到适配器：点「找不到？显示全部设备」；Bluefy 右下菜单 → Allowed BLE Devices 里允许 iCar；确认是<b>蓝牙 BLE 版</b>（Wi-Fi 版、经典蓝牙版网页连不了），拔下重插唤醒休眠，手机蓝牙保持开启，不要在系统蓝牙设置里配对。</li>'+
+'<li><b>Car Scanner 能连、网页连不上：先彻底关掉 Car Scanner（从后台划掉）</b>，它占着适配器时网页连不上；关掉后回本 App 重新点连接。</li>'+
+'<li>弹窗里找不到适配器：点「找不到？显示全部设备」；确认是<b>蓝牙 BLE 版</b>（Wi-Fi 版、经典蓝牙版网页连不了），拔下重插唤醒休眠，手机蓝牙保持开启，不要在系统蓝牙设置里配对。</li>'+
 '<li>一直停在「连接中」：点「取消连接」后重试；看连接按钮下方的状态文字停在哪一步，截图就能定位。</li>'+
 '<li>连上但读不到数据：点火必须 ON 或发动机运转；适配器要插紧；点「重新探测协议」等自动搜索完成（最长约 10 秒）。</li>'+
 '<li>频繁断开：手机靠近驾驶位；长时间熄火适配器会休眠，重新点火或拔插唤醒。</li>'+
-'<li>Bluefy 里没反应：检查 Bluefy 的蓝牙权限（设置 → Bluefy → 蓝牙）。</li></ul></section>';
+'<li>没反应：检查本 App 蓝牙权限（设置 → OBD检测 → 蓝牙），并确认手机蓝牙已打开。</li></ul></section>';
 }
 else if(S.realTab==="codes"){
 var health=S.codes?healthOf(S.codes.current.map(function(c){return {severity:DTC_MAP[c]?DTC_MAP[c].severity:"中等"};})):100;
